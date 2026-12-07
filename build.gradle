@@ -112,17 +112,18 @@ checkstyle {
 }
 
 def versions = [
-        jackson           : '3.2.4',
+        jackson           : '3.3.0',
         jjwt              : '0.13.0',
         junit             : '6.1.3',
         junitPlatform     : '6.1.3',
         lombok            : '1.18.48',
         mockito           : '5.25.0',
         springBoot        : '4.2.0',
-        jacksonAnnotations: '2.22'
+        jacksonAnnotations: '2.23'
 ]
 
 dependencies {
+    implementation group: 'tools.jackson.core', name: 'jackson-core', version: versions.jackson
     implementation group: 'tools.jackson.core', name: 'jackson-databind', version: versions.jackson
     implementation group: 'org.apache.commons', name: 'commons-lang3', version: '3.22.0'
     implementation group: 'org.glassfish.jaxb', name: 'jaxb-runtime', version: '4.0.9'
