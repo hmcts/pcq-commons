@@ -123,6 +123,7 @@ def versions = [
 ]
 
 dependencies {
+    implementation group: 'tools.jackson.core', name: 'jackson-core', version: versions.jackson
     implementation group: 'tools.jackson.core', name: 'jackson-databind', version: versions.jackson
     implementation group: 'org.apache.commons', name: 'commons-lang3', version: '3.22.0'
     implementation group: 'org.glassfish.jaxb', name: 'jaxb-runtime', version: '4.0.9'
