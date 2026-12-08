@@ -62,6 +62,12 @@ public class PcqUtils {
         return dateFormat.format(date);
     }
 
+    public static String convertLocalDateToString(LocalDate date) {
+        SimpleDateFormat dateFormat = new SimpleDateFormat(DOB_FORMAT, Locale.UK);
+        dateFormat.setTimeZone(TimeZone.getTimeZone(ZoneOffset.UTC));
+        return dateFormat.format(date);
+    }
+
     public static ResponseEntity<Object> generateResponseEntity(String pcqId, HttpStatus code, String message) {
 
         Map<String, Object> responseMap = new ConcurrentHashMap<>();
@@ -83,6 +89,10 @@ public class PcqUtils {
     public static Date getDateFromString(String dateStr) {
         LocalDate date = Instant.parse(dateStr).atZone(ZoneOffset.UTC).toLocalDate();
         return Date.valueOf(date);
+    }
+
+    public static LocalDate getLocalDateFromString(String dateStr) {
+        return Instant.parse(dateStr).atZone(ZoneOffset.UTC).toLocalDate();
     }
 
     public static Timestamp getDateTimeInPast(long numberOfDays) {
