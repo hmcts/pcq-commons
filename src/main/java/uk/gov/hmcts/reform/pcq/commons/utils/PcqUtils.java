@@ -50,6 +50,12 @@ public class PcqUtils {
         return dateFormat.format(timestamp);
     }
 
+    public static String convertLocalDateTimeToString(LocalDateTime localDateTime) {
+        SimpleDateFormat dateFormat = new SimpleDateFormat(COMPLETED_DATE_FORMAT, Locale.UK);
+        dateFormat.setTimeZone(TimeZone.getTimeZone(ZoneOffset.UTC));
+        return dateFormat.format(localDateTime);
+    }
+
     public static String convertDateToString(Date date) {
         SimpleDateFormat dateFormat = new SimpleDateFormat(DOB_FORMAT, Locale.UK);
         dateFormat.setTimeZone(TimeZone.getTimeZone(ZoneOffset.UTC));
@@ -82,6 +88,10 @@ public class PcqUtils {
     public static Timestamp getDateTimeInPast(long numberOfDays) {
         Instant currentInstant = Instant.now(Clock.systemUTC());
         return Timestamp.from(currentInstant.minus(numberOfDays, ChronoUnit.DAYS));
+    }
+
+    public static LocalDateTime getLocalDateTimeInPast(long numberOfDays) {
+        return LocalDateTime.now(Clock.systemUTC()).minusDays(numberOfDays);
     }
 
     public static ResponseEntity<SubmitResponse> generateSubmitResponseEntity(String pcqId, HttpStatus code,
