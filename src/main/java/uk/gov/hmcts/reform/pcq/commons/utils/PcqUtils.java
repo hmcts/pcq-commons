@@ -13,10 +13,7 @@ import java.sql.Date;
 import java.sql.Timestamp;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.time.Clock;
-import java.time.Instant;
-import java.time.LocalDate;
-import java.time.ZoneOffset;
+import java.time.*;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
@@ -67,6 +64,10 @@ public class PcqUtils {
 
     public static Timestamp getTimeFromString(String timeStampStr) {
         return Timestamp.from(Instant.parse(timeStampStr));
+    }
+
+    public static LocalDateTime getLocalDateTimeFromString(String timeStampStr) {
+        return LocalDateTime.ofInstant(Instant.parse(timeStampStr), ZoneOffset.UTC);
     }
 
     public static Date getDateFromString(String dateStr) {
