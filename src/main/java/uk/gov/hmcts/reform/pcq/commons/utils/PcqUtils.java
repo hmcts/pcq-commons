@@ -18,6 +18,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
@@ -51,9 +52,7 @@ public class PcqUtils {
     }
 
     public static String convertLocalDateTimeToString(LocalDateTime localDateTime) {
-        SimpleDateFormat dateFormat = new SimpleDateFormat(COMPLETED_DATE_FORMAT, Locale.UK);
-        dateFormat.setTimeZone(TimeZone.getTimeZone(ZoneOffset.UTC));
-        return dateFormat.format(localDateTime);
+        return localDateTime.format(DateTimeFormatter.ofPattern(COMPLETED_DATE_FORMAT, Locale.UK));
     }
 
     public static String convertDateToString(Date date) {
@@ -63,9 +62,7 @@ public class PcqUtils {
     }
 
     public static String convertLocalDateToString(LocalDate date) {
-        SimpleDateFormat dateFormat = new SimpleDateFormat(DOB_FORMAT, Locale.UK);
-        dateFormat.setTimeZone(TimeZone.getTimeZone(ZoneOffset.UTC));
-        return dateFormat.format(date);
+        return date.atStartOfDay().format(DateTimeFormatter.ofPattern(DOB_FORMAT, Locale.UK));
     }
 
     public static ResponseEntity<Object> generateResponseEntity(String pcqId, HttpStatus code, String message) {
