@@ -18,6 +18,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
@@ -51,15 +52,17 @@ public class PcqUtils {
     }
 
     public static String convertLocalDateTimeToString(LocalDateTime localDateTime) {
-        SimpleDateFormat dateFormat = new SimpleDateFormat(COMPLETED_DATE_FORMAT, Locale.UK);
-        dateFormat.setTimeZone(TimeZone.getTimeZone(ZoneOffset.UTC));
-        return dateFormat.format(localDateTime);
+        return localDateTime.format(DateTimeFormatter.ofPattern(COMPLETED_DATE_FORMAT, Locale.UK));
     }
 
     public static String convertDateToString(Date date) {
         SimpleDateFormat dateFormat = new SimpleDateFormat(DOB_FORMAT, Locale.UK);
         dateFormat.setTimeZone(TimeZone.getTimeZone(ZoneOffset.UTC));
         return dateFormat.format(date);
+    }
+
+    public static String convertLocalDateToString(LocalDate date) {
+        return date.atStartOfDay().format(DateTimeFormatter.ofPattern(DOB_FORMAT, Locale.UK));
     }
 
     public static ResponseEntity<Object> generateResponseEntity(String pcqId, HttpStatus code, String message) {
@@ -83,6 +86,10 @@ public class PcqUtils {
     public static Date getDateFromString(String dateStr) {
         LocalDate date = Instant.parse(dateStr).atZone(ZoneOffset.UTC).toLocalDate();
         return Date.valueOf(date);
+    }
+
+    public static LocalDate getLocalDateFromString(String dateStr) {
+        return Instant.parse(dateStr).atZone(ZoneOffset.UTC).toLocalDate();
     }
 
     public static Timestamp getDateTimeInPast(long numberOfDays) {

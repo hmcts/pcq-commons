@@ -8,6 +8,9 @@ import uk.gov.hmcts.reform.pcq.commons.model.SubmitResponse;
 import java.sql.Date;
 import java.sql.Timestamp;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeParseException;
 import java.time.temporal.ChronoUnit;
 import java.util.Objects;
 import java.util.regex.Matcher;
@@ -19,6 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SuppressWarnings("PMD.TooManyMethods")
@@ -38,10 +42,38 @@ class PcqUtilsTest {
     }
 
     @Test
+    void testConvertLocalDateTimeToString() {
+        LocalDateTime dateTime = LocalDateTime.of(2020, 5, 23, 15, 12);
+
+        assertEquals(STRING_TIMESTAMP, PcqUtils.convertLocalDateTimeToString(dateTime),
+                "String conversion different.");
+    }
+
+    @Test
+    void testConvertLocalDateTimeToStringWithFractionalSeconds() {
+        LocalDateTime dateTime = LocalDateTime.of(2020, 2, 29, 23, 59, 59, 123_456_789);
+
+        assertEquals("2020-02-29T23:59:59.123Z", PcqUtils.convertLocalDateTimeToString(dateTime),
+                "String conversion different.");
+    }
+
+    @Test
     void testConvertDateToString() {
         String stringConversion = PcqUtils.convertDateToString(new Date(EPOCH_TIMESTAMP));
 
         assertEquals(STRING_TIMESTAMP, stringConversion, "String conversion different.");
+    }
+
+    @Test
+    void testConvertLocalDateToString() {
+        assertEquals("2020-05-03T00:00:00.000Z", PcqUtils.convertLocalDateToString(LocalDate.of(2020, 5, 3)),
+                "Date conversion different.");
+    }
+
+    @Test
+    void testConvertLocalDateToStringOnLeapDay() {
+        assertEquals("2020-02-29T00:00:00.000Z", PcqUtils.convertLocalDateToString(LocalDate.of(2020, 2, 29)),
+                "Date conversion different.");
     }
 
     @Test
@@ -67,10 +99,44 @@ class PcqUtilsTest {
     }
 
     @Test
+    void testGetLocalDateTimeFromString() {
+        assertEquals(LocalDateTime.of(2020, 5, 23, 15, 12),
+                PcqUtils.getLocalDateTimeFromString(STRING_TIMESTAMP));
+    }
+
+    @Test
+    void testGetLocalDateTimeFromStringWithOffsetAndFractionalSeconds() {
+        assertEquals(LocalDateTime.of(2020, 5, 22, 23, 30, 0, 123_456_789),
+                PcqUtils.getLocalDateTimeFromString("2020-05-23T01:30:00.123456789+02:00"));
+    }
+
+    @Test
+    void testGetLocalDateTimeFromInvalidString() {
+        assertThrows(DateTimeParseException.class, () -> PcqUtils.getLocalDateTimeFromString("invalid"));
+    }
+
+    @Test
     void testGetDateFromString() {
         Date dateConversion = PcqUtils.getDateFromString(STRING_TIMESTAMP);
 
         assertEquals("2020-05-23", dateConversion.toString(), "Date conversion different.");
+    }
+
+    @Test
+    void testGetLocalDateFromString() {
+        assertEquals(LocalDate.of(2020, 5, 23), PcqUtils.getLocalDateFromString(STRING_TIMESTAMP));
+    }
+
+    //Date is calculated based on UTC time
+    @Test
+    void testGetLocalDateFromStringWithOffset() {
+        assertEquals(LocalDate.of(2020, 5, 22),
+                PcqUtils.getLocalDateFromString("2020-05-23T01:30:00+02:00"));
+    }
+
+    @Test
+    void testGetLocalDateFromInvalidString() {
+        assertThrows(DateTimeParseException.class, () -> PcqUtils.getLocalDateFromString("invalid"));
     }
 
     @Test
@@ -84,6 +150,17 @@ class PcqUtilsTest {
         Long daysBetween = ChronoUnit.DAYS.between(dateInPast, dateNow);
 
         assertEquals(3L, daysBetween, "Days in past different.");
+    }
+
+    @Test
+    void testGetLocalDateTimeInPast() {
+        for (long days : new long[]{3L, 0L, -1L}) {
+            LocalDateTime before = LocalDateTime.now(ZoneOffset.UTC).minusDays(days);
+            LocalDateTime result = PcqUtils.getLocalDateTimeInPast(days);
+            LocalDateTime after = LocalDateTime.now(ZoneOffset.UTC).minusDays(days);
+
+            assertThat(result).isBetween(before, after);
+        }
     }
 
     @Test
