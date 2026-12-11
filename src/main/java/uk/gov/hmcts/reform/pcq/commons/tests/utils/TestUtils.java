@@ -7,9 +7,6 @@ import uk.gov.hmcts.reform.pcq.commons.model.PcqAnswerRequest;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
-import java.sql.Timestamp;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,6 +16,10 @@ import java.util.List;
 public class TestUtils {
 
     private static final String CO_RELATION_ID_FOR_TEST = "Test-Id";
+
+    private TestUtils() {
+        // Private constructor to prevent instantiation
+    }
 
     /**
      * Obtains a JSON String from a JSON file in the classpath (Resources directory).
@@ -40,14 +41,6 @@ public class TestUtils {
         headerList.add(CO_RELATION_ID_FOR_TEST);
 
         return headerList;
-    }
-
-    private Timestamp getTimeFromString(String timeStr) {
-        String pattern = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'";
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern);
-        LocalDateTime localDateTime = LocalDateTime.from(formatter.parse(timeStr));
-
-        return Timestamp.valueOf(localDateTime);
     }
 
 }
