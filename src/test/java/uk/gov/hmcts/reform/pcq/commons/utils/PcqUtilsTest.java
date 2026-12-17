@@ -34,6 +34,7 @@ class PcqUtilsTest {
 
     private static final String DOB_VALIDATION_MSG = "Dob validation should not return true";
 
+    @Deprecated
     @Test
     void testConvertTimeStampToStringSuccess() {
         String stringConversion = PcqUtils.convertTimeStampToString(new Timestamp(EPOCH_TIMESTAMP));
@@ -57,6 +58,7 @@ class PcqUtilsTest {
                 "String conversion different.");
     }
 
+    @Deprecated
     @Test
     void testConvertDateToString() {
         String stringConversion = PcqUtils.convertDateToString(new Date(EPOCH_TIMESTAMP));
@@ -91,6 +93,7 @@ class PcqUtilsTest {
         assertEquals(responseEntityString, responseEntity.toString(), "Response entity different.");
     }
 
+    @Deprecated
     @Test
     void testGetTimeFromString() {
         Timestamp timestampConversion = PcqUtils.getTimeFromString(STRING_TIMESTAMP);
@@ -115,6 +118,7 @@ class PcqUtilsTest {
         assertThrows(DateTimeParseException.class, () -> PcqUtils.getLocalDateTimeFromString("invalid"));
     }
 
+    @Deprecated
     @Test
     void testGetDateFromString() {
         Date dateConversion = PcqUtils.getDateFromString(STRING_TIMESTAMP);
@@ -139,6 +143,7 @@ class PcqUtilsTest {
         assertThrows(DateTimeParseException.class, () -> PcqUtils.getLocalDateFromString("invalid"));
     }
 
+    @Deprecated
     @Test
     void testGetDateTimeInPast() {
         Timestamp timestampInPast = PcqUtils.getDateTimeInPast(3L);

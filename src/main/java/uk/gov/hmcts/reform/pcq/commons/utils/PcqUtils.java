@@ -45,6 +45,7 @@ public class PcqUtils {
     private PcqUtils() {
     }
 
+    @Deprecated
     public static String convertTimeStampToString(Timestamp timestamp) {
         SimpleDateFormat dateFormat = new SimpleDateFormat(COMPLETED_DATE_FORMAT, Locale.UK);
         dateFormat.setTimeZone(TimeZone.getTimeZone(ZoneOffset.UTC));
@@ -55,6 +56,7 @@ public class PcqUtils {
         return localDateTime.format(DateTimeFormatter.ofPattern(COMPLETED_DATE_FORMAT, Locale.UK));
     }
 
+    @Deprecated
     public static String convertDateToString(Date date) {
         SimpleDateFormat dateFormat = new SimpleDateFormat(DOB_FORMAT, Locale.UK);
         dateFormat.setTimeZone(TimeZone.getTimeZone(ZoneOffset.UTC));
@@ -75,6 +77,7 @@ public class PcqUtils {
         return new ResponseEntity<>(responseMap, code);
     }
 
+    @Deprecated
     public static Timestamp getTimeFromString(String timeStampStr) {
         return Timestamp.from(Instant.parse(timeStampStr));
     }
@@ -83,6 +86,7 @@ public class PcqUtils {
         return LocalDateTime.ofInstant(Instant.parse(timeStampStr), ZoneOffset.UTC);
     }
 
+    @Deprecated
     public static Date getDateFromString(String dateStr) {
         LocalDate date = Instant.parse(dateStr).atZone(ZoneOffset.UTC).toLocalDate();
         return Date.valueOf(date);
@@ -92,6 +96,7 @@ public class PcqUtils {
         return Instant.parse(dateStr).atZone(ZoneOffset.UTC).toLocalDate();
     }
 
+    @Deprecated
     public static Timestamp getDateTimeInPast(long numberOfDays) {
         Instant currentInstant = Instant.now(Clock.systemUTC());
         return Timestamp.from(currentInstant.minus(numberOfDays, ChronoUnit.DAYS));
